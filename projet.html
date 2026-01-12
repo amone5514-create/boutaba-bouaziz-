@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>PC Parts Pro - 50+ Real Components</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            
+            <div class="login-container">
+                <h2>🔧 Admin Login</h2>
+                <p>Enter your credentials to manage products</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Login</button>
+                    
+                    <div class="login-footer">
+                        <p>Default admin: admin / admin123</p>
+                    </div>
+                </form>
+                
+                <!-- Admin Panel (shown after login) -->
+                <div id="adminPanel" class="admin-panel">
+                    <h3>Welcome, <span id="adminName">Admin</span>!</h3>
+                    
+                    <div class="admin-actions">
+                        <button id="addProductBtn" class="admin-action-btn">
+                            <span class="icon">➕</span>
+                            <span>Add New Product</span>
+                        </button>
+                        
+                        <button id="refreshProductsBtn" class="admin-action-btn">
+                            <span class="icon">🔄</span>
+                            <span>Refresh Products</span>
+                        </button>
+                        
+                        <button id="logoutBtn" class="admin-action-btn logout">
+                            <span class="icon">🚪</span>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content wide-modal">
+            <span class="close-modal">&times;</span>
+            
+            <h2>➕ Add New Product</h2>
+            
+            <form id="addProductForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Product Name *</label>
+                        <input type="text" id="productName" placeholder="AMD Ryzen 9 9950X3D" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="productCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="cpu">CPU</option>
+                            <option value="gpu">GPU</option>
+                            <option value="mobo">Motherboard</option>
+                            <option value="ram">RAM</option>
+                            <option value="ssd">SSD</option>
+                            <option value="psu">PSU</option>
+                            <option value="case">Case</option>
+                            <option value="laptop">Laptop</option>
+                            <option value="monitor">Monitor</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price ($) *</label>
+                        <input type="number" id="productPrice" min="0" step="0.01" placeholder="699.99" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Color 1</label>
+                        <input type="color" id="color1" value="#3b82f6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Color 2</label>
+                        <input type="color" id="color2" value="#8b5cf6">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Specifications *</label>
+                    <textarea id="productSpecs" rows="3" placeholder="16C/32T, 5.7GHz, 144MB Cache" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Image Text</label>
+                    <input type="text" id="productImageText" placeholder="Ryzen 9 9950X3D">
+                </div>
+                
+                <div class="preview">
+                    <h4>Preview:</h4>
+                    <div class="product-preview">
+                        <div class="preview-img" id="previewImg"></div>
+                        <div class="preview-info">
+                            <h3 id="previewName">Product Name</h3>
+                            <p class="preview-specs" id="previewSpecs">Specifications</p>
+                            <div class="preview-price" id="previewPrice">$0.00</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Add Product</button>
+                    <button type="button" class="cancel-btn close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content wide-modal">
+            <span class="close-modal">&times;</span>
+            
+            <h2>🛒 Complete Your Purchase</h2>
+            <p class="checkout-subtitle">Please enter your details to complete the order</p>
+            
+            <form id="checkoutForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="customerName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="customerPhone" placeholder="Enter your phone number" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Delivery Address *</label>
+                    <textarea id="customerAddress" rows="3" placeholder="Enter your complete address with city, state, and zip code" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address (Optional)</label>
+                    <input type="email" id="customerEmail" placeholder="Enter your email for order updates">
+                </div>
+                
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div id="checkoutItems" class="checkout-items">
+                        <!-- Cart items will be inserted here -->
+                    </div>
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <span id="checkoutTotal">$0.00</span>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Confirm Order</button>
+                    <button type="button" class="cancel-btn close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <h2>🔧 PC Parts Pro</h2>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#cpus">CPUs</a></li>
+                <li><a href="#gpus">GPUs</a></li>
+                <li><a href="#mobo">Mobo</a></li>
+                <li><a href="#ram">RAM</a></li>
+                <li><a href="#ssd">SSD</a></li>
+                <li><a href="#psu">PSU</a></li>
+                <li><a href="#cases">Cases</a></li>
+                <li><a href="#laptops">Laptops</a></li>
+                <li><a href="#monitors">Monitors</a></li>
+                <li><a href="#cart" id="cartLink">Cart (0)</a></li>
+                <li><button id="openLogin" class="login-btn">👤 Admin Login</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div>
+            <h1>PC Components</h1>
+            <h2>Best place to build your PC</h2>
+        </div>
+    </section>
+
+    <div class="stats">
+        <div>20 CPUs</div>
+        <div>10 GPUs</div>
+        <div>8 Mobos</div>
+        <div> Extras</div>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active all" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="cpu">CPUs</button>
+        <button class="filter-btn" data-filter="gpu">GPUs</button>
+        <button class="filter-btn" data-filter="mobo">Motherboards</button>
+        <button class="filter-btn" data-filter="ram">RAM</button>
+        <button class="filter-btn" data-filter="ssd">SSDs</button>
+        <button class="filter-btn" data-filter="psu">PSUs</button>
+        <button class="filter-btn" data-filter="case">Cases</button>
+        <button class="filter-btn" data-filter="laptop">Laptops</button>
+        <button class="filter-btn" data-filter="monitor">Monitors</button>
+    </div>
+
+    <section class="products">
+        <div class="product-grid" id="productGrid">
+            <!-- CPUs (20 items) -->
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 9 9950X3D" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 9 9950X3D</h3>
+                    <p class="specs">16C/32T, 5.7GHz, 144MB Cache</p>
+                    <div class="price">$699</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Core Ultra 9 285K" style="background: linear-gradient(45deg, #0066cc, #003366);"></div>
+                <div class="product-info">
+                    <h3>Intel Core Ultra 9 285K</h3>
+                    <p class="specs">24C/32T, 5.7GHz, Arrow Lake</p>
+                    <div class="price">$589</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 7 9800X3D" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 7 9800X3D</h3>
+                    <p class="specs">8C/16T, 5.2GHz Gaming King</p>
+                    <div class="price">$479</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Core i7-14700KF" style="background: linear-gradient(45deg, #0066cc, #003366);"></div>
+                <div class="product-info">
+                    <h3>Intel Core i7-14700KF</h3>
+                    <p class="specs">20C/28T, 5.6GHz, No iGPU</p>
+                    <div class="price">$389</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 9 7950X3D" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 9 7950X3D</h3>
+                    <p class="specs">16C/32T, 5.7GHz, 128MB Cache</p>
+                    <div class="price">$599</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Core i9-14900K" style="background: linear-gradient(45deg, #0066cc, #003366);"></div>
+                <div class="product-info">
+                    <h3>Intel Core i9-14900K</h3>
+                    <p class="specs">24C/32T, 6.0GHz, LGA1700</p>
+                    <div class="price">$549</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 5 9600X" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 5 9600X</h3>
+                    <p class="specs">6C/12T, 5.4GHz Zen 5</p>
+                    <div class="price">$279</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Core i5-14600K" style="background: linear-gradient(45deg, #0066cc, #003366);"></div>
+                <div class="product-info">
+                    <h3>Intel Core i5-14600K</h3>
+                    <p class="specs">14C/20T, 5.3GHz Raptor Lake</p>
+                    <div class="price">$319</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 7 7800X3D" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 7 7800X3D</h3>
+                    <p class="specs">8C/16T, 5.0GHz Best Gaming</p>
+                    <div class="price">$449</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 5 7600" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 5 7600</h3>
+                    <p class="specs">6C/12T, 5.1GHz Zen 4</p>
+                    <div class="price">$229</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Core i7-13700KF" style="background: linear-gradient(45deg, #0066cc, #003366);"></div>
+                <div class="product-info">
+                    <h3>Intel Core i7-13700KF</h3>
+                    <p class="specs">16C/24T, 5.4GHz</p>
+                    <div class="price">$359</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 7 7700X" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 7 7700X</h3>
+                    <p class="specs">8C/16T, 5.4GHz</p>
+                    <div class="price">$349</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Core i5-13400F" style="background: linear-gradient(45deg, #0066cc, #003366);"></div>
+                <div class="product-info">
+                    <h3>Intel Core i5-13400F</h3>
+                    <p class="specs">10C/16T, 4.6GHz Budget</p>
+                    <div class="price">$179</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 5 7500F" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 5 7500F</h3>
+                    <p class="specs">6C/12T, 5.0GHz No iGPU</p>
+                    <div class="price">$199</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Core Ultra 5 245K" style="background: linear-gradient(45deg, #0066cc, #003366);"></div>
+                <div class="product-info">
+                    <h3>Intel Core Ultra 5 245K</h3>
+                    <p class="specs">14C/20T, Arrow Lake</p>
+                    <div class="price">$309</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 9 7900" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 9 7900</h3>
+                    <p class="specs">12C/24T, 5.4GHz</p>
+                    <div class="price">$429</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Core i5-12600K" style="background: linear-gradient(45deg, #0066cc, #003366);"></div>
+                <div class="product-info">
+                    <h3>Intel Core i5-12600K</h3>
+                    <p class="specs">10C/16T, 4.9GHz</p>
+                    <div class="price">$259</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 7 5700X" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 7 5700X</h3>
+                    <p class="specs">8C/16T, 4.6GHz Value</p>
+                    <div class="price">$219</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="cpu">
+                <div class="product-img" data-img="Ryzen 5 5600X" style="background: linear-gradient(45deg, #ff6b35, #f7931e);"></div>
+                <div class="product-info">
+                    <h3>AMD Ryzen 5 5600X</h3>
+                    <p class="specs">6C/12T, 4.6GHz Classic</p>
+                    <div class="price">$149</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- GPUs (10 items) -->
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RTX 5090" style="background: linear-gradient(45deg, #00d4ff, #0099cc);"></div>
+                <div class="product-info">
+                    <h3>NVIDIA RTX 5090 32GB</h3>
+                    <p class="specs">Blackwell, DLSS 4, 8K Gaming</p>
+                    <div class="price">$1,999</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RTX 5080" style="background: linear-gradient(45deg, #00d4ff, #0099cc);"></div>
+                <div class="product-info">
+                    <h3>NVIDIA RTX 5080 16GB</h3>
+                    <p class="specs">Blackwell, 4K/144Hz</p>
+                    <div class="price">$1,299</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RTX 4090" style="background: linear-gradient(45deg, #00d4ff, #0099cc);"></div>
+                <div class="product-info">
+                    <h3>NVIDIA RTX 4090 24GB</h3>
+                    <p class="specs">Ada Lovelace, DLSS 3</p>
+                    <div class="price">$1,599</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RX 7900 XTX" style="background: linear-gradient(45deg, #ff0000, #cc0000);"></div>
+                <div class="product-info">
+                    <h3>AMD RX 7900 XTX 24GB</h3>
+                    <p class="specs">RDNA 3, FSR 3</p>
+                    <div class="price">$999</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RTX 4080 Super" style="background: linear-gradient(45deg, #00d4ff, #0099cc);"></div>
+                <div class="product-info">
+                    <h3>NVIDIA RTX 4080 Super</h3>
+                    <p class="specs">16GB, 4K Ray Tracing</p>
+                    <div class="price">$999</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RX 7800 XT" style="background: linear-gradient(45deg, #ff0000, #cc0000);"></div>
+                <div class="product-info">
+                    <h3>AMD RX 7800 XT 16GB</h3>
+                    <p class="specs">RDNA 3, 1440p King</p>
+                    <div class="price">$499</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RTX 4070 Ti Super" style="background: linear-gradient(45deg, #00d4ff, #0099cc);"></div>
+                <div class="product-info">
+                    <h3>NVIDIA RTX 4070 Ti Super</h3>
+                    <p class="specs">16GB, DLSS 3</p>
+                    <div class="price">$799</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RTX 4070" style="background: linear-gradient(45deg, #00d4ff, #0099cc);"></div>
+                <div class="product-info">
+                    <h3>NVIDIA RTX 4070 12GB</h3>
+                    <p class="specs">1440p Gaming</p>
+                    <div class="price">$549</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RX 7700 XT" style="background: linear-gradient(45deg, #ff0000, #cc0000);"></div>
+                <div class="product-info">
+                    <h3>AMD RX 7700 XT 12GB</h3>
+                    <p class="specs">RDNA 3, 1440p</p>
+                    <div class="price">$449</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="gpu">
+                <div class="product-img" data-img="RTX 4060 Ti" style="background: linear-gradient(45deg, #00d4ff, #0099cc);"></div>
+                <div class="product-info">
+                    <h3>NVIDIA RTX 4060 Ti 16GB</h3>
+                    <p class="specs">1080p/1440p, DLSS 3</p>
+                    <div class="price">$499</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Motherboards (8 items) -->
+            <div class="product-card" data-category="mobo">
+                <div class="product-img" data-img="ASUS ROG Strix Z890-E" style="background: linear-gradient(45deg, #00ff00, #00cc00);"></div>
+                <div class="product-info">
+                    <h3>ASUS ROG Strix Z890-E</h3>
+                    <p class="specs">LGA1851, WiFi 7, PCIe 5.0</p>
+                    <div class="price">$499</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="mobo">
+                <div class="product-img" data-img="MSI MPG X870E" style="background: linear-gradient(45deg, #00ff00, #00cc00);"></div>
+                <div class="product-info">
+                    <h3>MSI MPG X870E Carbon</h3>
+                    <p class="specs">AM5, DDR5-8000, WiFi 7</p>
+                    <div class="price">$449</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="mobo">
+                <div class="product-img" data-img="Gigabyte Z790 Aorus" style="background: linear-gradient(45deg, #00ff00, #00cc00);"></div>
+                <div class="product-info">
+                    <h3>Gigabyte Z790 Aorus Elite</h3>
+                    <p class="specs">LGA1700, DDR5, PCIe 5.0</p>
+                    <div class="price">$299</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="mobo">
+                <div class="product-img" data-img="ASRock B650 PG" style="background: linear-gradient(45deg, #00ff00, #00cc00);"></div>
+                <div class="product-info">
+                    <h3>ASRock B650 PG Lightning</h3>
+                    <p class="specs">AM5, DDR5-7200, Budget</p>
+                    <div class="price">$179</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="mobo">
+                <div class="product-img" data-img="ASUS TUF B760" style="background: linear-gradient(45deg, #00ff00, #00cc00);"></div>
+                <div class="product-info">
+                    <h3>ASUS TUF Gaming B760</h3>
+                    <p class="specs">LGA1700, DDR5/DDR4</p>
+                    <div class="price">$199</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="mobo">
+                <div class="product-img" data-img="MSI B650 Tomahawk" style="background: linear-gradient(45deg, #00ff00, #00cc00);"></div>
+                <div class="product-info">
+                    <h3>MSI B650 Tomahawk WiFi</h3>
+                    <p class="specs">AM5, WiFi 6E, VRM Beast</p>
+                    <div class="price">$229</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="mobo">
+                <div class="product-img" data-img="Gigabyte B760 DS3H" style="background: linear-gradient(45deg, #00ff00, #00cc00);"></div>
+                <div class="product-info">
+                    <h3>Gigabyte B760 DS3H</h3>
+                    <p class="specs">LGA1700, DDR5 Budget</p>
+                    <div class="price">$139</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="mobo">
+                <div class="product-img" data-img="ASUS Prime X670-P" style="background: linear-gradient(45deg, #00ff00, #00cc00);"></div>
+                <div class="product-info">
+                    <h3>ASUS Prime X670-P</h3>
+                    <p class="specs">AM5, PCIe 5.0, WiFi</p>
+                    <div class="price">$279</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- RAM (10 items) -->
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="Corsair Dominator 64GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>Corsair Dominator 64GB DDR5</h3>
+                    <p class="specs">6400MHz CL32, RGB</p>
+                    <div class="price">$349</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="G.Skill Trident Z5 32GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>G.Skill Trident Z5 32GB DDR5</h3>
+                    <p class="specs">6000MHz CL30, RGB</p>
+                    <div class="price">$149</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="Kingston Fury 32GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>Kingston Fury Beast 32GB DDR5</h3>
+                    <p class="specs">6000MHz CL36</p>
+                    <div class="price">$139</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="Corsair Vengeance 32GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>Corsair Vengeance 32GB DDR5</h3>
+                    <p class="specs">5600MHz CL36</p>
+                    <div class="price">$129</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="TeamGroup Delta RGB 32GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>TeamGroup Delta RGB 32GB</h3>
+                    <p class="specs">6400MHz CL32</p>
+                    <div class="price">$159</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="ADATA XPG Lancer 32GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>ADATA XPG Lancer 32GB</h3>
+                    <p class="specs">6000MHz DDR5</p>
+                    <div class="price">$135</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="Crucial Pro 32GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>Crucial Pro 32GB DDR5</h3>
+                    <p class="specs">5600MHz Stable</p>
+                    <div class="price">$119</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="Patriot Viper Venom 32GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>Patriot Viper Venom 32GB DDR5</h3>
+                    <p class="specs">6200MHz CL36</p>
+                    <div class="price">$145</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="Kingston Fury RGB 64GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>Kingston Fury RGB 64GB DDR5</h3>
+                    <p class="specs">6000MHz CL32</p>
+                    <div class="price">$319</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ram">
+                <div class="product-img" data-img="Corsair Vengeance LPX 16GB" style="background: linear-gradient(45deg, #4169e1, #0000ff);"></div>
+                <div class="product-info">
+                    <h3>Corsair Vengeance LPX 16GB</h3>
+                    <p class="specs">DDR4 3200MHz</p>
+                    <div class="price">$79</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- SSDs (8 items) -->
+            <div class="product-card" data-category="ssd">
+                <div class="product-img" data-img="Samsung 990 Pro 4TB" style="background: linear-gradient(45deg, #0000ff, #4169e1);"></div>
+                <div class="product-info">
+                    <h3>Samsung 990 Pro 4TB</h3>
+                    <p class="specs">NVMe Gen4, 7450MB/s</p>
+                    <div class="price">$399</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ssd">
+                <div class="product-img" data-img="WD Black SN850X 2TB" style="background: linear-gradient(45deg, #0000ff, #4169e1);"></div>
+                <div class="product-info">
+                    <h3>WD Black SN850X 2TB</h3>
+                    <p class="specs">NVMe Gen4, 7300MB/s</p>
+                    <div class="price">$229</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ssd">
+                <div class="product-img" data-img="Crucial T700 2TB" style="background: linear-gradient(45deg, #0000ff, #4169e1);"></div>
+                <div class="product-info">
+                    <h3>Crucial T700 2TB</h3>
+                    <p class="specs">PCIe Gen5, 12400MB/s</p>
+                    <div class="price">$299</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ssd">
+                <div class="product-img" data-img="Samsung 980 Pro 2TB" style="background: linear-gradient(45deg, #0000ff, #4169e1);"></div>
+                <div class="product-info">
+                    <h3>Samsung 980 Pro 2TB</h3>
+                    <p class="specs">NVMe Gen4</p>
+                    <div class="price">$189</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ssd">
+                <div class="product-img" data-img="Kingston KC3000 2TB" style="background: linear-gradient(45deg, #0000ff, #4169e1);"></div>
+                <div class="product-info">
+                    <h3>Kingston KC3000 2TB</h3>
+                    <p class="specs">NVMe Gen4</p>
+                    <div class="price">$179</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ssd">
+                <div class="product-img" data-img="Seagate FireCuda 530 2TB" style="background: linear-gradient(45deg, #0000ff, #4169e1);"></div>
+                <div class="product-info">
+                    <h3>Seagate FireCuda 530 2TB</h3>
+                    <p class="specs">NVMe Gen4, 7300MB/s</p>
+                    <div class="price">$249</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ssd">
+                <div class="product-img" data-img="ADATA Legend 960 Max" style="background: linear-gradient(45deg, #0000ff, #4169e1);"></div>
+                <div class="product-info">
+                    <h3>ADATA Legend 960 Max</h3>
+                    <p class="specs">PCIe Gen4, 7400MB/s</p>
+                    <div class="price">$199</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="ssd">
+                <div class="product-img" data-img="Crucial P3 Plus 2TB" style="background: linear-gradient(45deg, #0000ff, #4169e1);"></div>
+                <div class="product-info">
+                    <h3>Crucial P3 Plus 2TB</h3>
+                    <p class="specs">NVMe Gen4 Budget</p>
+                    <div class="price">$139</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- PSUs (8 items) -->
+            <div class="product-card" data-category="psu">
+                <div class="product-img" data-img="Corsair RM1000x" style="background: linear-gradient(45deg, #ffaa00, #cc8800);"></div>
+                <div class="product-info">
+                    <h3>Corsair RM1000x 1000W</h3>
+                    <p class="specs">80+ Gold, Fully Modular</p>
+                    <div class="price">$169</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="psu">
+                <div class="product-img" data-img="Seasonic Prime TX-1000" style="background: linear-gradient(45deg, #ffaa00, #cc8800);"></div>
+                <div class="product-info">
+                    <h3>Seasonic Prime TX-1000</h3>
+                    <p class="specs">80+ Titanium, Ultra Premium</p>
+                    <div class="price">$299</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="psu">
+                <div class="product-img" data-img="Be Quiet Dark Power 13" style="background: linear-gradient(45deg, #ffaa00, #cc8800);"></div>
+                <div class="product-info">
+                    <h3>Be Quiet! Dark Power 13</h3>
+                    <p class="specs">1000W, ATX 3.0</p>
+                    <div class="price">$279</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="psu">
+                <div class="product-img" data-img="Thermaltake Toughpower GF3" style="background: linear-gradient(45deg, #ffaa00, #cc8800);"></div>
+                <div class="product-info">
+                    <h3>Thermaltake Toughpower GF3</h3>
+                    <p class="specs">1000W, 80+ Gold, ATX 3.0</p>
+                    <div class="price">$219</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="psu">
+                <div class="product-img" data-img="MSI MPG A850G" style="background: linear-gradient(45deg, #ffaa00, #cc8800);"></div>
+                <div class="product-info">
+                    <h3>MSI MPG A850G</h3>
+                    <p class="specs">850W, 80+ Gold</p>
+                    <div class="price">$159</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="psu">
+                <div class="product-img" data-img="EVGA SuperNOVA 850 G6" style="background: linear-gradient(45deg, #ffaa00, #cc8800);"></div>
+                <div class="product-info">
+                    <h3>EVGA SuperNOVA 850 G6</h3>
+                    <p class="specs">80+ Gold, Fully Modular</p>
+                    <div class="price">$149</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="psu">
+                <div class="product-img" data-img="Cooler Master MWE 750" style="background: linear-gradient(45deg, #ffaa00, #cc8800);"></div>
+                <div class="product-info">
+                    <h3>Cooler Master MWE 750W</h3>
+                    <p class="specs">80+ Bronze, Budget</p>
+                    <div class="price">$99</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="psu">
+                <div class="product-img" data-img="Gigabyte P750GM" style="background: linear-gradient(45deg, #ffaa00, #cc8800);"></div>
+                <div class="product-info">
+                    <h3>Gigabyte P750GM</h3>
+                    <p class="specs">750W, 80+ Gold</p>
+                    <div class="price">$109</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Cases (6 items) -->
+            <div class="product-card" data-category="case">
+                <div class="product-img" data-img="Lian Li O11 Dynamic EVO" style="background: linear-gradient(45deg, #8e44ad, #9b59b6);"></div>
+                <div class="product-info">
+                    <h3>Lian Li O11 Dynamic EVO</h3>
+                    <p class="specs">Dual Chamber, Tempered Glass, ATX/EATX</p>
+                    <div class="price">$199</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="case">
+                <div class="product-img" data-img="Fractal Design North" style="background: linear-gradient(45deg, #8e44ad, #9b59b6);"></div>
+                <div class="product-info">
+                    <h3>Fractal Design North</h3>
+                    <p class="specs">Wood & Mesh, ATX, Premium Design</p>
+                    <div class="price">$149</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="case">
+                <div class="product-img" data-img="NZXT H9 Flow" style="background: linear-gradient(45deg, #8e44ad, #9b59b6);"></div>
+                <div class="product-info">
+                    <h3>NZXT H9 Flow</h3>
+                    <p class="specs">Dual Chamber, All Glass, Excellent Airflow</p>
+                    <div class="price">$179</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="case">
+                <div class="product-img" data-img="Corsair 4000D Airflow" style="background: linear-gradient(45deg, #8e44ad, #9b59b6);"></div>
+                <div class="product-info">
+                    <h3>Corsair 4000D Airflow</h3>
+                    <p class="specs">ATX Mid Tower, Mesh Front, Value King</p>
+                    <div class="price">$109</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="case">
+                <div class="product-img" data-img="HYTE Y60" style="background: linear-gradient(45deg, #8e44ad, #9b59b6);"></div>
+                <div class="product-info">
+                    <h3>HYTE Y60</h3>
+                    <p class="specs">Fish Tank Design, 280mm GPU, RGB Ready</p>
+                    <div class="price">$219</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="case">
+                <div class="product-img" data-img="Phanteks NV5" style="background: linear-gradient(45deg, #8e44ad, #9b59b6);"></div>
+                <div class="product-info">
+                    <h3>Phanteks NV5</h3>
+                    <p class="specs">Dual Chamber, ARGB Lighting, ATX</p>
+                    <div class="price">$139</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Laptops (6 items) -->
+            <div class="product-card" data-category="laptop">
+                <div class="product-img" data-img="ASUS ROG Zephyrus G16" style="background: linear-gradient(45deg, #e74c3c, #c0392b);"></div>
+                <div class="product-info">
+                    <h3>ASUS ROG Zephyrus G16</h3>
+                    <p class="specs">RTX 4090, i9-14900HX, 32GB, 240Hz OLED</p>
+                    <div class="price">$3,299</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laptop">
+                <div class="product-img" data-img="Razer Blade 16" style="background: linear-gradient(45deg, #e74c3c, #c0392b);"></div>
+                <div class="product-info">
+                    <h3>Razer Blade 16</h3>
+                    <p class="specs">RTX 4090, Mini-LED 240Hz, CNC Aluminum</p>
+                    <div class="price">$4,299</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laptop">
+                <div class="product-img" data-img="Lenovo Legion Pro 7i" style="background: linear-gradient(45deg, #e74c3c, #c0392b);"></div>
+                <div class="product-info">
+                    <h3>Lenovo Legion Pro 7i</h3>
+                    <p class="specs">RTX 4080, i9-13900HX, 32GB, 240Hz</p>
+                    <div class="price">$2,799</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laptop">
+                <div class="product-img" data-img="Alienware m18 R2" style="background: linear-gradient(45deg, #e74c3c, #c0392b);"></div>
+                <div class="product-info">
+                    <h3>Alienware m18 R2</h3>
+                    <p class="specs">RTX 4090, 18" QHD+, CherryMX Keyboard</p>
+                    <div class="price">$3,899</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laptop">
+                <div class="product-img" data-img="MSI Stealth 16" style="background: linear-gradient(45deg, #e74c3c, #c0392b);"></div>
+                <div class="product-info">
+                    <h3>MSI Stealth 16</h3>
+                    <p class="specs">RTX 4070, Ultra Thin, 16" QHD+ 240Hz</p>
+                    <div class="price">$1,999</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="laptop">
+                <div class="product-img" data-img="Acer Predator Helios 16" style="background: linear-gradient(45deg, #e74c3c, #c0392b);"></div>
+                <div class="product-info">
+                    <h3>Acer Predator Helios 16</h3>
+                    <p class="specs">RTX 4080, i9-13900HX, Mini-LED Display</p>
+                    <div class="price">$2,499</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Monitors (6 items) -->
+            <div class="product-card" data-category="monitor">
+                <div class="product-img" data-img="Samsung Odyssey G9 OLED" style="background: linear-gradient(45deg, #3498db, #2980b9);"></div>
+                <div class="product-info">
+                    <h3>Samsung Odyssey G9 OLED</h3>
+                    <p class="specs">49" 5120x1440, 240Hz, QD-OLED, 0.03ms</p>
+                    <div class="price">$1,599</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="monitor">
+                <div class="product-img" data-img="ASUS ROG Swift PG27AQDM" style="background: linear-gradient(45deg, #3498db, #2980b9);"></div>
+                <div class="product-info">
+                    <h3>ASUS ROG Swift PG27AQDM</h3>
+                    <p class="specs">27" 1440p OLED, 240Hz, 0.03ms, G-Sync</p>
+                    <div class="price">$999</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="monitor">
+                <div class="product-img" data-img="Alienware AW3423DWF" style="background: linear-gradient(45deg, #3498db, #2980b9);"></div>
+                <div class="product-info">
+                    <h3>Alienware AW3423DWF</h3>
+                    <p class="specs">34" QD-OLED, 165Hz, 0.1ms, HDR 1000</p>
+                    <div class="price">$899</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="monitor">
+                <div class="product-img" data-img="LG UltraGear 45GR95QE" style="background: linear-gradient(45deg, #3498db, #2980b9);"></div>
+                <div class="product-info">
+                    <h3>LG UltraGear 45GR95QE</h3>
+                    <p class="specs">45" OLED, 240Hz, 800R Curved, 0.03ms</p>
+                    <div class="price">$1,299</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="monitor">
+                <div class="product-img" data-img="Gigabyte M32UC" style="background: linear-gradient(45deg, #3498db, #2980b9);"></div>
+                <div class="product-info">
+                    <h3>Gigabyte M32UC</h3>
+                    <p class="specs">32" 4K 160Hz, 1ms, KVM, USB-C, SS IPS</p>
+                    <div class="price">$799</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="monitor">
+                <div class="product-img" data-img="MSI MPG 321URX" style="background: linear-gradient(45deg, #3498db, #2980b9);"></div>
+                <div class="product-info">
+                    <h3>MSI MPG 321URX</h3>
+                    <p class="specs">32" 4K QD-OLED, 240Hz, 0.03ms, G-Sync</p>
+                    <div class="price">$1,199</div>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>🛒 Your Cart</h2>
+            <span id="cartItemCount" class="cart-count">0 items</span>
+        </div>
+        
+        <div class="cart-items-container">
+            <ul id="cartItems"></ul>
+        </div>
+        
+        <div class="cart-total-section">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <div class="total-row total-highlight">
+                <span><strong>Total:</strong></span>
+                <span id="cartTotal"><strong>$0.00</strong></span>
+            </div>
+        </div>
+
+        <div class="cart-actions">
+            <button id="buyCart" class="cart-btn success">✅ Buy All Now</button>
+            <button id="clearCart" class="cart-btn danger">🗑️ Clear All</button>
+        </div>
+        
+        <button id="closeCart" class="cart-btn close">✕ Close Cart</button>
+    </div>
+
+    <!-- Open Cart Button -->
+    <button id="openCart" class="open-cart-btn">🛒 Open Cart (0)</button>
+
+    <!-- Footer -->
+    <footer>
+        <p>PC Components shop by Mohamed amine/lamine</p>
+    </footer>
+
+    <script src="java.js"></script>
+</body>
+</html>
